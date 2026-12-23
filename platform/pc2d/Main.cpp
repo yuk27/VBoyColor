@@ -436,13 +436,32 @@ namespace
 
 int main(int argc, char **argv)
 {
-    // A ROM named on the command line (before the working directory moves
-    // to the exe's folder - see DesktopPlatform's constructor).
+    // The command line: a ROM or a .bk2 movie ("--rom <file>", or just the
+    // file, as "Open with" passes it - the first one counts) and --fullscreen
+    // (before the working directory moves to the exe's folder - see
+    // DesktopPlatform's constructor).
     std::string startRom;
-    if (argc > 1)
+    bool startFullscreen = false;
+    for (int i = 1; i < argc; ++i)
     {
-        std::error_code ec;
-        startRom = std::filesystem::absolute(argv[1], ec).string();
+        std::string arg = argv[i];
+        if (arg == "--fullscreen")
+        {
+            startFullscreen = true;
+            continue;
+        }
+        if (arg == "--rom" && i + 1 < argc)
+            arg = argv[++i];
+        else if (arg.compare(0, 2, "--") == 0)
+        {
+            std::fprintf(stderr, "VBoy Color: ignoring %s\n", arg.c_str()); // (unknown, or --rom without a file)
+            continue;
+        }
+        if (startRom.empty())
+        {
+            std::error_code ec;
+            startRom = std::filesystem::absolute(arg, ec).string();
+        }
     }
     DesktopPlatform platform;
 
@@ -625,6 +644,8 @@ int main(int argc, char **argv)
             else
                 LoadRomFromPath(emulator, appMenu, settings, platform, start);
         }
+        if (startFullscreen)
+            ToggleFullscreen(window);
 
         uint32_t buttonStates[3]{};
         uint32_t lastButtonStates[3]{};

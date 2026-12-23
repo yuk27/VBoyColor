@@ -220,6 +220,10 @@ ROMs in the `roms` folder and run `VBoyColor.exe`. You can also drop a `.vb`
 file on the window, or open one with `VBoyColor.exe`. `VBoyColorVR.exe` is the
 VR version for a PC headset (Quest Link, Virtual Desktop or SteamVR).
 
+`VBoyColor.exe --rom path\to\game.vb --fullscreen` starts a game straight
+away, in fullscreen - for a shortcut or another launcher. `./VBoyColor` on
+Linux takes the same options.
+
 ### Linux
 
 Download `VBoyColor-<version>-linux-x64.tar.gz`, unpack it, put your ROMs in
